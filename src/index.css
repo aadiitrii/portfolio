@@ -1,0 +1,17 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{--bg:#F3F0E7;--paper:#FAF9F4;--fg:#171717;--muted:#77736D;--line:#d9d4c6;--accent:#5686C4;--red:#A94343;--shadow:rgba(23,23,23,.18)}
+.dark{--bg:#161512;--paper:#211f1b;--fg:#ECE8DD;--muted:#9a958a;--line:#34312b;--accent:#7ea6da;--red:#d06b6b;--shadow:rgba(0,0,0,.5)}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+html,body{overflow-x:clip}
+body{@apply bg-bg text-fg font-sans antialiased;transition:background .2s,color .2s;
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.06;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dark body::before{mix-blend-mode:screen;opacity:.04}
+.sheet{background:var(--paper);box-shadow:0 1px 0 var(--line),0 10px 24px -12px var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.lift:hover{transform:translateY(-4px) rotate(var(--r,0deg));box-shadow:0 18px 30px -14px var(--shadow)}
+.tape{position:absolute;width:84px;height:24px;background:color-mix(in srgb,var(--accent) 30%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);transform:rotate(-4deg)}
+.label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.animate-ticker{animation:none!important}.lift:hover{transform:none}}
